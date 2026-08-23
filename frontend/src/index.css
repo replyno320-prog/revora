@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #070A12;
+    --surface: #10131c;
+    --surface-card: #111827;
+    --primary-cyan: #32D7FF;
+    --ai-violet: #8B7CFF;
+    --teal-glow: #61FBD8;
+    --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html, body {
+    background-color: #070A12;
+    color: #e0e2ee;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *, *::before, *::after {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  button, input, select, textarea, optgroup {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .font-mono, [class*="font-mono"] {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+}
+
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(38, 51, 74, 0.5);
+  position: relative;
+}
+
+.glass-panel:hover {
+  background: rgba(21, 29, 48, 0.85);
+  border-color: rgba(50, 215, 255, 0.25);
+}
+
+.glass-panel-top-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(50, 215, 255, 0.35), transparent);
+  pointer-events: none;
+}
+
+.glass-card-ai {
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.9) 0%, rgba(12, 18, 32, 0.95) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(38, 51, 74, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card-ai::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(50, 215, 255, 0.6), rgba(139, 124, 255, 0.6), transparent);
+}
+
+.ai-accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #8B7CFF;
+  box-shadow: 0 0 12px rgba(139, 124, 255, 0.6);
+}
+
+/* Atmospheric Glows & Text Glows */
+.glow-text-cyan {
+  text-shadow: 0 0 12px rgba(50, 215, 255, 0.5);
+}
+
+.glow-text-violet {
+  text-shadow: 0 0 12px rgba(139, 124, 255, 0.5);
+}
+
+.glow-icon-cyan {
+  filter: drop-shadow(0 0 8px rgba(50, 215, 255, 0.7));
+}
+
+.glow-icon-violet {
+  filter: drop-shadow(0 0 8px rgba(139, 124, 255, 0.7));
+}
+
+.glow-icon-teal {
+  filter: drop-shadow(0 0 8px rgba(97, 251, 216, 0.7));
+}
+
+/* Custom Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #32D7FF 0%, #168FC2 100%);
+  color: #070A12;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 18px rgba(50, 215, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-ai {
+  background: linear-gradient(135deg, #8B7CFF 0%, #4F8CFF 100%);
+  color: #ffffff;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ai:hover {
+  box-shadow: 0 0 18px rgba(139, 124, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #26334A;
+  color: #32D7FF;
+  transition: all 0.25s ease;
+}
+
+.btn-ghost:hover {
+  border-color: #32D7FF;
+  background: rgba(50, 215, 255, 0.08);
+}
+
+/* Animated Data Bars */
+.data-bar {
+  width: 4px;
+  background-color: #32d7ff;
+  border-radius: 2px;
+  animation: equalize 1.5s infinite ease-in-out alternate;
+  box-shadow: 0 0 8px rgba(50, 215, 255, 0.4);
+}
+
+.data-bar:nth-child(1) { animation-delay: -0.4s; height: 12px; }
+.data-bar:nth-child(2) { animation-delay: -0.2s; height: 24px; }
+.data-bar:nth-child(3) { animation-delay: 0s; height: 16px; }
+.data-bar:nth-child(4) { animation-delay: -0.3s; height: 32px; }
+.data-bar:nth-child(5) { animation-delay: -0.1s; height: 20px; }
+
+@keyframes equalize {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.4); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070A12;
+}
+::-webkit-scrollbar-thumb {
+  background: #26334A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3c494d;
+}
+

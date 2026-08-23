@@ -1,0 +1,7 @@
+{
+  "name": "REVORA",
+  "description": "AI-Powered Smart Hotel Revenue Optimization SaaS platform providing dynamic pricing, demand forecasting, competitor intelligence, and revenue analytics for hotels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
