@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const hotelController_1 = require("../controllers/hotelController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const router = (0, express_1.Router)();
+router.get('/', authMiddleware_1.authMiddleware, hotelController_1.hotelController.getHotels);
+router.get('/:id', authMiddleware_1.authMiddleware, hotelController_1.hotelController.getHotelById);
+router.get('/:id/kpis', authMiddleware_1.authMiddleware, hotelController_1.hotelController.getKPIs);
+exports.default = router;

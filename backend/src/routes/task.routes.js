@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const taskController_1 = require("../controllers/taskController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const router = (0, express_1.Router)();
+router.get('/:id/tasks', authMiddleware_1.authMiddleware, taskController_1.taskController.getTasks);
+router.post('/:id/tasks', authMiddleware_1.authMiddleware, taskController_1.taskController.createTask);
+router.patch('/:id/tasks/:taskId', authMiddleware_1.authMiddleware, taskController_1.taskController.toggleTask);
+exports.default = router;

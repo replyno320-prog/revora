@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const roomController_1 = require("../controllers/roomController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const roleMiddleware_1 = require("../middlewares/roleMiddleware");
+const router = (0, express_1.Router)();
+router.get('/:id/rooms', authMiddleware_1.authMiddleware, roomController_1.roomController.getRooms);
+router.post('/:id/rooms/:roomId/apply-price', authMiddleware_1.authMiddleware, (0, roleMiddleware_1.requireRole)('owner', 'revenue_manager', 'admin'), roomController_1.roomController.applySinglePrice);
+router.post('/:id/rooms/apply-all', authMiddleware_1.authMiddleware, (0, roleMiddleware_1.requireRole)('owner', 'revenue_manager', 'admin'), roomController_1.roomController.applyAllPrices);
+exports.default = router;
